@@ -88,7 +88,19 @@ export function HomePage() {
       ScrollTrigger.refresh();
     }, container);
 
-    return () => ctx.revert();
+    const syncNativeScroll = () => {
+      const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+      scrollProgressRef.current = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
+    };
+    window.addEventListener('scroll', syncNativeScroll, { passive: true });
+    window.addEventListener('resize', syncNativeScroll, { passive: true });
+    syncNativeScroll();
+
+    return () => {
+      window.removeEventListener('scroll', syncNativeScroll);
+      window.removeEventListener('resize', syncNativeScroll);
+      ctx.revert();
+    };
   }, []);
 
   return (
@@ -96,10 +108,10 @@ export function HomePage() {
       {/* Balanced full-bleed 3D Earth & ASTERION station */}
       <div className="fixed top-16 inset-x-0 bottom-0 z-0 pointer-events-none">
         <HomeScene scrollProgressRef={scrollProgressRef} />
-        {/* Soft edge contrast scrims so white editorial text stays crisp while center 3D scene shines */}
+        {/* Soft edge contrast scrims so white editorial text stays crisp while 3D Earth & station shine */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#04060A]/65 via-transparent to-[#04060A]/75 lg:hidden"
+          className="absolute inset-0 bg-gradient-to-b from-[#04060A]/44 via-transparent to-[#04060A]/48 lg:hidden"
         />
         <div
           aria-hidden="true"
@@ -107,7 +119,7 @@ export function HomePage() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#04060A]/55 to-transparent"
+          className="hidden lg:block absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#04060A]/55 to-transparent"
         />
       </div>
 
