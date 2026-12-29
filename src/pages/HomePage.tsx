@@ -153,69 +153,117 @@ export function HomePage() {
         {/* 01: Opening Hero */}
         <section
           id="ch-01"
-          className="min-h-[calc(100svh-4rem)] max-w-[1440px] mx-auto px-5 sm:px-12 lg:px-16 py-6 sm:py-10 lg:py-12 flex flex-col justify-between"
+          className="min-h-[calc(100svh-4rem)] max-w-[1440px] mx-auto px-5 sm:px-12 lg:px-16 py-6 sm:py-10 lg:py-10 flex flex-col justify-between"
         >
-          <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pt-1 sm:pt-3">
-            <div className={`max-w-lg ${TEXT_LEGIBILITY}`}>
-              <p className="font-mono text-[10.5px] sm:text-[11px] tracking-[0.22em] text-[#5B9BD5] uppercase">
-                01 / Orbital Habitat · Low Earth Orbit
-              </p>
-              <h1 className="mt-2 font-display text-[clamp(3.3rem,10vw,8.8rem)] leading-[0.84] tracking-[0.05em] text-[#EEF3F8]">
-                ASTERION
-              </h1>
-              <p className="mt-2.5 sm:mt-4 max-w-sm text-[13px] sm:text-[15px] text-[#EEF3F8]/88 leading-relaxed">
-                A modular research station suspended 420 km above Earth — built for continuous microgravity science, living ecosystems, and deep-space staging.
-              </p>
-            </div>
-
-            <div className={`hidden lg:block text-right space-y-1.5 border-r border-[#BBD4EC]/30 pr-5 pt-4 xl:mr-8 font-mono text-[11px] tracking-[0.14em] tabular-nums ${TEXT_LEGIBILITY}`}>
+          {/* Desktop Top-right Orbital Coordinates */}
+          <div className="hidden lg:flex justify-end pt-2 xl:mr-8">
+            <div className={`text-right space-y-1.5 border-r border-[#BBD4EC]/30 pr-5 font-mono text-[11px] tracking-[0.14em] tabular-nums ${TEXT_LEGIBILITY}`}>
               <div className="text-[#EEF3F8]">ALT 420.4 KM</div>
               <div className="text-[#BBD4EC]/82">INC 51.6° · LEO</div>
               <div className="text-[#BBD4EC]/62">VEL 7.66 KM/S</div>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6 pt-6 xl:pr-10">
-            <div className="flex flex-wrap items-center gap-6">
-              <Link
-                to="/station"
-                className="inline-flex items-center gap-2.5 px-6 py-3 bg-[#5B9BD5] hover:bg-[#74ADE2] text-[#04060A] font-medium text-sm tracking-[0.04em] transition-colors whitespace-nowrap"
-              >
-                <span>Enter 3D Station</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                to="/life-in-orbit"
-                className={`text-sm text-[#EEF3F8] border-b border-[#BBD4EC]/55 pb-1 hover:text-[#BBD4EC] hover:border-[#5B9BD5] transition-colors whitespace-nowrap ${TEXT_LEGIBILITY}`}
-              >
-                Step Inside Habitat
-              </Link>
+          {/* Main Hero Block: vertically centered on desktop alongside 3D station; top-to-bottom balanced on mobile */}
+          <div className="flex-1 flex flex-col justify-between lg:justify-center py-2 lg:py-8">
+            <div className={`max-w-lg ${TEXT_LEGIBILITY}`}>
+              <p className="font-mono text-[10.5px] sm:text-[11px] tracking-[0.22em] text-[#5B9BD5] uppercase">
+                01 / Orbital Habitat · Low Earth Orbit
+              </p>
+              <h1 className="mt-2.5 font-display text-[clamp(3.3rem,10vw,8.4rem)] leading-[0.84] tracking-[0.05em] text-[#EEF3F8]">
+                ASTERION
+              </h1>
+              <p className="mt-3 sm:mt-5 max-w-md text-[13px] sm:text-[15px] text-[#EEF3F8]/88 leading-relaxed">
+                A modular research station suspended 420 km above Earth — built for continuous microgravity science, living ecosystems, and deep-space staging.
+              </p>
+
+              {/* Desktop CTAs anchored directly below copy */}
+              <div className="hidden lg:flex flex-wrap items-center gap-6 mt-8">
+                <Link
+                  to="/station"
+                  className="inline-flex items-center gap-2.5 px-6 py-3 bg-[#5B9BD5] hover:bg-[#74ADE2] text-[#04060A] font-medium text-sm tracking-[0.04em] transition-colors whitespace-nowrap [text-shadow:none]"
+                >
+                  <span>Enter 3D Station</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  to="/life-in-orbit"
+                  className="text-sm text-[#EEF3F8] border-b border-[#BBD4EC]/55 pb-1 hover:text-[#BBD4EC] hover:border-[#5B9BD5] transition-colors whitespace-nowrap"
+                >
+                  Step Inside Habitat
+                </Link>
+              </div>
             </div>
 
-            <div className={`flex items-center gap-8 ${TEXT_LEGIBILITY}`}>
-              <dl className="hidden md:flex items-center gap-8 font-mono text-[11px] tabular-nums">
-                <div>
-                  <dt className="text-[#BBD4EC]/62 text-[10px]">ORBIT</dt>
-                  <dd className="text-[#EEF3F8] mt-0.5">92.8 min</dd>
-                </div>
-                <div>
-                  <dt className="text-[#BBD4EC]/62 text-[10px]">CREW</dt>
-                  <dd className="text-[#EEF3F8] mt-0.5">06 Active</dd>
-                </div>
-                <div>
-                  <dt className="text-[#BBD4EC]/62 text-[10px]">SOLAR</dt>
-                  <dd className="text-[#EEF3F8] mt-0.5">148 kW</dd>
-                </div>
-              </dl>
-              <button
-                type="button"
-                onClick={() => jumpToChapter('ch-02')}
-                className="flex items-center gap-1.5 font-mono text-[11px] tracking-[0.14em] text-[#EEF3F8]/78 hover:text-[#5B9BD5] transition-colors cursor-pointer"
-              >
-                <ChevronDown className="w-3.5 h-3.5 text-[#5B9BD5]" />
-                <span>Scroll</span>
-              </button>
+            {/* Mobile & Tablet Bottom CTAs + Scroll */}
+            <div className="flex lg:hidden flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6 pt-6">
+              <div className="flex flex-wrap items-center gap-6">
+                <Link
+                  to="/station"
+                  className="inline-flex items-center gap-2.5 px-6 py-3 bg-[#5B9BD5] hover:bg-[#74ADE2] text-[#04060A] font-medium text-sm tracking-[0.04em] transition-colors whitespace-nowrap"
+                >
+                  <span>Enter 3D Station</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  to="/life-in-orbit"
+                  className={`text-sm text-[#EEF3F8] border-b border-[#BBD4EC]/55 pb-1 hover:text-[#BBD4EC] hover:border-[#5B9BD5] transition-colors whitespace-nowrap ${TEXT_LEGIBILITY}`}
+                >
+                  Step Inside Habitat
+                </Link>
+              </div>
+
+              <div className={`flex items-center gap-8 ${TEXT_LEGIBILITY}`}>
+                <dl className="hidden md:flex items-center gap-8 font-mono text-[11px] tabular-nums">
+                  <div>
+                    <dt className="text-[#BBD4EC]/62 text-[10px]">ORBIT</dt>
+                    <dd className="text-[#EEF3F8] mt-0.5">92.8 min</dd>
+                  </div>
+                  <div>
+                    <dt className="text-[#BBD4EC]/62 text-[10px]">CREW</dt>
+                    <dd className="text-[#EEF3F8] mt-0.5">06 Active</dd>
+                  </div>
+                  <div>
+                    <dt className="text-[#BBD4EC]/62 text-[10px]">SOLAR</dt>
+                    <dd className="text-[#EEF3F8] mt-0.5">148 kW</dd>
+                  </div>
+                </dl>
+                <button
+                  type="button"
+                  onClick={() => jumpToChapter('ch-02')}
+                  className="flex items-center gap-1.5 font-mono text-[11px] tracking-[0.14em] text-[#EEF3F8]/78 hover:text-[#5B9BD5] transition-colors cursor-pointer"
+                >
+                  <ChevronDown className="w-3.5 h-3.5 text-[#5B9BD5]" />
+                  <span>Scroll</span>
+                </button>
+              </div>
             </div>
+          </div>
+
+          {/* Desktop Bottom Baseline: Orbital Telemetry & Scroll Cue */}
+          <div className={`hidden lg:flex items-center justify-between gap-8 pt-4 xl:pr-10 border-t border-[#BBD4EC]/14 ${TEXT_LEGIBILITY}`}>
+            <dl className="flex items-center gap-10 font-mono text-[11px] tabular-nums">
+              <div>
+                <dt className="text-[#BBD4EC]/62 text-[10px]">ORBIT</dt>
+                <dd className="text-[#EEF3F8] mt-0.5">92.8 min</dd>
+              </div>
+              <div>
+                <dt className="text-[#BBD4EC]/62 text-[10px]">CREW</dt>
+                <dd className="text-[#EEF3F8] mt-0.5">06 Active</dd>
+              </div>
+              <div>
+                <dt className="text-[#BBD4EC]/62 text-[10px]">SOLAR</dt>
+                <dd className="text-[#EEF3F8] mt-0.5">148 kW</dd>
+              </div>
+            </dl>
+            <button
+              type="button"
+              onClick={() => jumpToChapter('ch-02')}
+              className="flex items-center gap-1.5 font-mono text-[11px] tracking-[0.14em] text-[#EEF3F8]/78 hover:text-[#5B9BD5] transition-colors cursor-pointer"
+            >
+              <ChevronDown className="w-3.5 h-3.5 text-[#5B9BD5]" />
+              <span>Scroll</span>
+            </button>
           </div>
         </section>
 
