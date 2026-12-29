@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Deep Orbital Premium Palette */
+  --color-obsidian: #04060A;
+  --color-burgundy: #0D1624;
+  --color-copper: #5B9BD5;
+  --color-champagne: #BBD4EC;
+  --color-stardust: #EEF3F8;
+  --color-rose: #6F8299;
+
+  --font-display: "Bebas Neue", "Oswald", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #04060A;
+    color: #EEF3F8;
+    font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+    scroll-behavior: auto;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #04060A;
+    color: #EEF3F8;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Bebas Neue", "Oswald", system-ui, sans-serif;
+    letter-spacing: 0.04em;
+    text-wrap: balance;
+  }
+
+  button, a {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 1px solid #8AB8E6;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Crisp orbital slider styling */
+input[type="range"].asterion-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  background: rgba(187, 212, 236, 0.22);
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type="range"].asterion-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  background: #5B9BD5;
+  border: 2px solid #EEF3F8;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].asterion-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+input[type="range"].asterion-slider::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  background: #5B9BD5;
+  border: 2px solid #EEF3F8;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

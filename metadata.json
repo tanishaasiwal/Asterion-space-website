@@ -1,0 +1,6 @@
+{
+  "name": "ASTERION",
+  "description": "Cinematic multi-page 3D orbital space station experience featuring interactive WebGL station models, habitat interiors, Earth globe exploration, missions, and aerospace technology.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
