@@ -43,17 +43,23 @@ export function HomePage() {
     const container = scrollContainerRef.current;
     if (!container) return;
 
-    const ctx = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: container,
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: 0.4,
-        onUpdate: (self) => {
-          scrollProgressRef.current = self.progress;
-        },
-      });
+    let cachedMaxScroll = Math.max(
+      document.documentElement.scrollHeight - window.innerHeight,
+      1,
+    );
+    const updateMetrics = () => {
+      cachedMaxScroll = Math.max(
+        document.documentElement.scrollHeight - window.innerHeight,
+        1,
+      );
+      scrollProgressRef.current = Math.min(Math.max(window.scrollY / cachedMaxScroll, 0), 1);
+    };
 
+    const onScroll = () => {
+      scrollProgressRef.current = Math.min(Math.max(window.scrollY / cachedMaxScroll, 0), 1);
+    };
+
+    const ctx = gsap.context(() => {
       CHAPTERS.forEach((ch, idx) => {
         const sectionEl = document.getElementById(ch.id);
         if (!sectionEl) return;
@@ -66,7 +72,7 @@ export function HomePage() {
         });
       });
 
-      if (!prefersReducedMotion()) {
+      if (!prefersReducedMotion() && window.innerWidth >= 768) {
         gsap.utils.toArray<HTMLElement>('.home-reveal').forEach((el) => {
           gsap.fromTo(
             el,
@@ -88,17 +94,17 @@ export function HomePage() {
       ScrollTrigger.refresh();
     }, container);
 
-    const syncNativeScroll = () => {
-      const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
-      scrollProgressRef.current = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
-    };
-    window.addEventListener('scroll', syncNativeScroll, { passive: true });
-    window.addEventListener('resize', syncNativeScroll, { passive: true });
-    syncNativeScroll();
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updateMetrics) : null;
+    resizeObserver?.observe(container);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', updateMetrics, { passive: true });
+    updateMetrics();
 
     return () => {
-      window.removeEventListener('scroll', syncNativeScroll);
-      window.removeEventListener('resize', syncNativeScroll);
+      resizeObserver?.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', updateMetrics);
       ctx.revert();
     };
   }, []);
@@ -106,7 +112,7 @@ export function HomePage() {
   return (
     <PageShell>
       {/* Balanced full-bleed 3D Earth & ASTERION station */}
-      <div className="fixed top-16 inset-x-0 bottom-0 z-0 pointer-events-none">
+      <div className="fixed top-16 inset-x-0 h-[calc(100lvh-4rem)] min-h-[calc(100svh-4rem)] z-0 pointer-events-none transform-gpu">
         <HomeScene scrollProgressRef={scrollProgressRef} />
         {/* Soft edge contrast scrims so white editorial text stays crisp while 3D Earth & station shine */}
         <div

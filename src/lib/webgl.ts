@@ -154,12 +154,12 @@ export function createSoftwareFrameScheduler(renderer: THREE.WebGLRenderer) {
           frameId = window.setTimeout(poll, 5);
         } else {
           if (sync) gl.deleteSync(sync);
-          frameId = window.setTimeout(cb, 80);
+          frameId = window.setTimeout(cb, 24);
         }
       };
-      frameId = window.setTimeout(poll, 5);
+      frameId = window.setTimeout(poll, 4);
     } else {
-      frameId = window.setTimeout(cb, 80);
+      frameId = window.setTimeout(cb, 24);
     }
   };
 

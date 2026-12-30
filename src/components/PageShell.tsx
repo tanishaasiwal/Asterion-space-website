@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { prefersReducedMotion } from '@/src/lib/webgl';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 interface PageShellProps {
   children: ReactNode;
@@ -21,6 +22,10 @@ export function PageShell({ children, enableLenis = true }: PageShellProps) {
 
   useEffect(() => {
     if (!enableLenis || prefersReducedMotion()) return;
+    const isTouchOrMobile =
+      window.innerWidth < 1024 ||
+      (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    if (isTouchOrMobile) return;
 
     const lenis = new Lenis({
       duration: 1.05,

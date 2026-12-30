@@ -89,7 +89,8 @@ export function HomeScene({ scrollProgressRef, onReady }: HomeSceneProps) {
     scene.add(rimLight);
 
     const maxAniso = renderer.capabilities.getMaxAnisotropy();
-    const starfield = buildStarfield(isSoftwareGl ? 1500 : 2800);
+    const isMobileViewport = initW < 768;
+    const starfield = buildStarfield(isSoftwareGl || isMobileViewport ? 1200 : 2800);
     scene.add(starfield.group);
 
     // Blazing Sun & anamorphic corona
@@ -103,15 +104,15 @@ export function HomeScene({ scrollProgressRef, onReady }: HomeSceneProps) {
     scene.add(moon.mesh);
 
     // Floating sunlit zero-G micro-dust for rich 3D depth parallax
-    const orbitalDust = buildOrbitalDust(isSoftwareGl ? 160 : 480, 34);
+    const orbitalDust = buildOrbitalDust(isSoftwareGl || isMobileViewport ? 140 : 480, 34);
     scene.add(orbitalDust.points);
 
     // Balanced Earth curve beneath the station for crisp horizon presence
     const earth = buildEarth({
       radius: 12.0,
       sunDirection: new THREE.Vector3(0.95, 0.28, -0.15),
-      textureWidth: isSoftwareGl ? 512 : 1024,
-      textureHeight: isSoftwareGl ? 256 : 512,
+      textureWidth: isSoftwareGl || isMobileViewport ? 512 : 1024,
+      textureHeight: isSoftwareGl || isMobileViewport ? 256 : 512,
       maxAnisotropy: maxAniso,
       showOrbitRing: false,
     });
@@ -141,12 +142,21 @@ export function HomeScene({ scrollProgressRef, onReady }: HomeSceneProps) {
     renderer.domElement.addEventListener('webglcontextlost', onLost);
     renderer.domElement.addEventListener('webglcontextrestored', onRestored);
 
-    const onResize = () => {
+    let lastRenderedW = initW;
+    let lastRenderedH = initH;
+    let resizeTimer = 0;
+
+    const applyResize = () => {
+      if (scheduler.isDisposed()) return;
       const w = Math.max(container.clientWidth || window.innerWidth, 1);
       const h = Math.max(container.clientHeight || window.innerHeight, 1);
+      // Skip minor vertical address-bar shifts on mobile so WebGL never reallocates mid-scroll
+      if (w === lastRenderedW && Math.abs(h - lastRenderedH) < 90) return;
+      lastRenderedW = w;
+      lastRenderedH = h;
       const aspect = w / h;
       const mobile = w < 768;
-      const maxDpr = isSoftwareGl ? 1 : mobile ? 1.25 : 1.5;
+      const maxDpr = isSoftwareGl ? 1 : mobile ? 1.1 : 1.5;
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
       camera.fov = getPortraitFov(aspect);
       camera.aspect = aspect;
@@ -154,9 +164,14 @@ export function HomeScene({ scrollProgressRef, onReady }: HomeSceneProps) {
       renderer.setSize(w, h, false);
       postfx.resize(w, h);
     };
-    window.addEventListener('resize', onResize);
+
+    const onResize = () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(applyResize, 120);
+    };
+    window.addEventListener('resize', onResize, { passive: true });
     const resizeObserver =
-      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => onResize()) : null;
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(onResize) : null;
     resizeObserver?.observe(container);
 
     // Pointer parallax on desktop + graceful idle weight for continuous mobile orbital camera float
@@ -181,7 +196,7 @@ export function HomeScene({ scrollProgressRef, onReady }: HomeSceneProps) {
 
       if (!contextLost) {
         const targetP = THREE.MathUtils.clamp(scrollProgressRef.current, 0, 1);
-        smoothP = THREE.MathUtils.damp(smoothP, targetP, 3.6, delta);
+        smoothP = !signalledReady ? targetP : THREE.MathUtils.damp(smoothP, targetP, 6.5, delta);
 
         // Balanced 6-chapter orbital choreography synced to alternating rails
         let sideOffset = 0; // negative => station shifts RIGHT; positive => station shifts LEFT
@@ -332,6 +347,7 @@ export function HomeScene({ scrollProgressRef, onReady }: HomeSceneProps) {
 
     cleanup = () => {
       scheduler.cancel();
+      window.clearTimeout(resizeTimer);
       resizeObserver?.disconnect();
       window.removeEventListener('resize', onResize);
       window.removeEventListener('pointermove', onPointerMove);
