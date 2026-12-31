@@ -357,7 +357,7 @@ export function ExploreEarthPage() {
               <div className="flex items-center justify-between text-[#6F8299]">
                 <span className="inline-flex items-center gap-1.5">
                   <Sun className="w-3.5 h-3.5 text-[#5B9BD5]" />
-                  SOLAR ANGLE
+                  MOVE SUNLIGHT
                 </span>
                 <span className="text-[#BBD4EC] tabular-nums">{sunAngle}°</span>
               </div>
@@ -524,20 +524,20 @@ export function ExploreEarthPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end border-b border-[#BBD4EC]/14 pb-12">
             <div className="lg:col-span-7 space-y-4">
               <p className="font-mono text-xs tracking-[0.16em] text-[#5B9BD5] uppercase">
-                Global Downlink Network
+                Earth Ground Stations
               </p>
               <h2 className="font-display text-4xl sm:text-6xl text-[#EEF3F8] leading-[0.9]">
-                Seven Ground Nodes Across Five Continents
+                How ASTERION Talks to Earth
               </h2>
               <p className="text-sm sm:text-base text-[#EEF3F8]/72 leading-relaxed max-w-2xl">
-                Real NASA Blue Marble imagery renders every continent, desert, mountain range, and night-side city cluster. Use the search bar above to inspect any country on Earth, or select a relay hub below.
+                Spin the real-textured Earth globe above, search for any country to fly right to it, or tap one of the 7 ground antenna hubs below to see where the station sends live data.
               </p>
             </div>
             <dl className="lg:col-span-5 grid grid-cols-3 gap-6 font-mono tabular-nums">
               {[
                 { v: '185+', k: 'Countries' },
-                { v: '10 Gbps', k: 'Optical Link' },
-                { v: '51.6°', k: 'Inclination' },
+                { v: '10 Gbps', k: 'Laser Link' },
+                { v: '7 Hubs', k: 'Ground Dishes' },
               ].map((stat) => (
                 <div key={stat.k} className="border-l border-[#5B9BD5]/45 pl-4">
                   <dd className="font-display text-3xl sm:text-4xl text-[#EEF3F8] leading-none">

@@ -132,7 +132,7 @@ export function TechnologyPage() {
 
             <label className="block space-y-1 sm:space-y-2 border-y border-[#BBD4EC]/14 py-1.5 sm:py-3 font-mono text-[9.5px] sm:text-[11px]">
               <div className="flex items-center justify-between text-[#6F8299]">
-                <span>EXPLODED ASSEMBLY</span>
+                <span>SPREAD PARTS APART</span>
                 <span className="text-[#BBD4EC] tabular-nums">{Math.round(explode * 100)}%</span>
               </div>
               <input
@@ -162,7 +162,7 @@ export function TechnologyPage() {
         {hudVisible && (
           <aside className="hidden lg:block absolute right-10 bottom-6 z-20 w-[230px] bg-[#04060A]/82 border border-[#BBD4EC]/14 p-5 space-y-3">
             <p className="font-mono text-[10px] tracking-[0.16em] text-[#6F8299] uppercase">
-              Sub-Assemblies
+              Parts Inside
             </p>
             <ul className="space-y-2 font-mono text-[11px] text-[#EEF3F8]/80">
               {system.parts.map((part, i) => (
@@ -183,14 +183,14 @@ export function TechnologyPage() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[#BBD4EC]/14 pb-10">
             <div className="space-y-3 max-w-2xl">
               <p className="font-mono text-xs tracking-[0.16em] text-[#5B9BD5] uppercase">
-                Aerospace Systems
+                Key Station Hardware
               </p>
               <h2 className="font-display text-4xl sm:text-6xl text-[#EEF3F8] leading-[0.9]">
-                Propulsion, Power &amp; Robotics
+                Engines, Solar Power &amp; Robotics
               </h2>
             </div>
             <p className="text-sm sm:text-base text-[#EEF3F8]/70 leading-relaxed max-w-md">
-              Select any subsystem below to mount its interactive 3D assembly onto the calibration stage above and separate internal components.
+              Click any machine below to load its 3D model above, spin it around, and slide its internal parts apart.
             </p>
           </div>
         </div>

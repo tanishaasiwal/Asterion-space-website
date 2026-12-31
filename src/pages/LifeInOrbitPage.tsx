@@ -11,23 +11,23 @@ import { SiteFooter } from '@/src/components/SiteFooter';
 const DAILY_RHYTHM = [
   {
     time: '06:00 UTC',
-    title: 'Orbital Sunrise & Diagnostics',
-    body: 'Circadian cabin strips transition gently upward as crew verify life-support pressure, CO₂ scrubbers, and overnight telemetry.',
+    title: 'Morning Wake-Up & Checks',
+    body: 'Smart cabin lights brighten gently while astronauts check air quality, water filters, and overnight station health.',
   },
   {
     time: '09:00 UTC',
-    title: 'Microgravity Lab Block',
-    body: 'Vibration-isolated experiments run inside the Botanical Lab racks while optical cameras log crystal growth and fluid behavior.',
+    title: 'Zero-Gravity Science',
+    body: 'Crew run medical crystal experiments and tend fresh greens inside the glowing indoor plant lab.',
   },
   {
     time: '15:00 UTC',
-    title: 'Resistive Fitness & Cargo',
-    body: 'Two hours of countermeasure exercise protect bone density alongside inventory checks and autonomous vehicle readiness.',
+    title: 'Daily Workout & Supplies',
+    body: 'Two hours of resistance exercise keep bones and muscles strong in weightlessness, followed by cargo checks.',
   },
   {
     time: '21:30 UTC',
-    title: 'Night Pass in the Cupola',
-    body: 'Crew unwind inside the Meridian viewport watching city lights, polar auroras, and storm lightning sweep silently below.',
+    title: 'Evening View of Earth',
+    body: 'Before sleep, astronauts relax in the glass dome watching city lights, polar auroras, and storms drift below.',
   },
 ];
 
@@ -62,14 +62,14 @@ export function LifeInOrbitPage() {
 
         {hudVisible && (
           <div className="pointer-events-none absolute top-4 left-4 sm:top-6 sm:left-10 z-10 max-w-[68vw]">
-            <p className="font-mono text-[10px] sm:text-[11px] tracking-[0.2em] text-[#5B9BD5] uppercase">
-              Pressurized Interior · 101.3 kPa
+            <p className="font-mono text-[10px] sm:text-[11px] tracking-[0.16em] text-[#5B9BD5] uppercase">
+              Inside the Station · Earth-Normal Air
             </p>
             <h1 className="mt-1 font-display text-3xl sm:text-5xl text-[#EEF3F8] leading-none">
               Life in Orbit
             </h1>
             <p className="mt-1 font-mono text-[10px] sm:text-[11px] text-[#BBD4EC]/75">
-              Drag to look around · Tap markers
+              Drag to look around · Tap glowing dots
             </p>
           </div>
         )}
@@ -195,14 +195,14 @@ export function LifeInOrbitPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end border-b border-[#BBD4EC]/14 pb-10">
             <div className="lg:col-span-7 space-y-3">
               <p className="font-mono text-xs tracking-[0.16em] text-[#5B9BD5] uppercase">
-                Crew Rhythm &amp; Habitability
+                Daily Astronaut Routine
               </p>
               <h2 className="font-display text-4xl sm:text-6xl text-[#EEF3F8] leading-[0.9]">
-                A Day in Weightlessness
+                A Day Living in Space
               </h2>
             </div>
             <p className="lg:col-span-5 text-sm sm:text-base text-[#EEF3F8]/70 leading-relaxed">
-              Every interior surface inside ASTERION balances structural mass efficiency with calm human ergonomics — muted slate acoustics, intuitive handrails, and living plant chambers.
+              Every room inside ASTERION is designed to feel calm and intuitive—quiet acoustic walls, warm handrails for floating, and living green plants.
             </p>
           </div>
         </div>

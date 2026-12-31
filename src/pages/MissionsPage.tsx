@@ -43,14 +43,14 @@ export function MissionsPage() {
 
         {hudVisible && (
           <div className="pointer-events-none absolute top-4 left-4 sm:top-6 sm:left-10 z-10 max-w-[68vw] [text-shadow:0_2px_18px_rgba(4,6,10,0.9)]">
-            <p className="font-mono text-[10px] sm:text-[11px] tracking-[0.2em] text-[#5B9BD5] uppercase">
-              Flight Dynamics · Live Tracks
+            <p className="font-mono text-[10px] sm:text-[11px] tracking-[0.16em] text-[#5B9BD5] uppercase">
+              Space Trips · Live 3D Paths
             </p>
             <h1 className="mt-1 font-display text-3xl sm:text-5xl text-[#EEF3F8] leading-none">
               Missions
             </h1>
             <p className="mt-1 font-mono text-[10px] sm:text-[11px] text-[#BBD4EC]/75">
-              Drag to orbit · Tap spacecraft
+              Drag to spin · Tap any spacecraft
             </p>
           </div>
         )}
@@ -99,11 +99,11 @@ export function MissionsPage() {
 
                 <dl className="grid grid-cols-4 gap-2 sm:gap-3 border-t border-[#BBD4EC]/14 pt-1.5 sm:pt-3 font-mono text-[9.5px] sm:text-[11px] tabular-nums">
                   <div className="min-w-0">
-                    <dt className="text-[8px] sm:text-[9.5px] text-[#6F8299] uppercase">ALT</dt>
+                    <dt className="text-[8px] sm:text-[9.5px] text-[#6F8299] uppercase">HEIGHT</dt>
                     <dd className="text-[#EEF3F8] mt-0.5 truncate">{selectedMission.altitudeKm}km</dd>
                   </div>
                   <div className="min-w-0">
-                    <dt className="text-[8px] sm:text-[9.5px] text-[#6F8299] uppercase">INC</dt>
+                    <dt className="text-[8px] sm:text-[9.5px] text-[#6F8299] uppercase">TILT</dt>
                     <dd className="text-[#EEF3F8] mt-0.5 truncate">{selectedMission.inclinationDeg}°</dd>
                   </div>
                   <div className="min-w-0">
@@ -111,7 +111,7 @@ export function MissionsPage() {
                     <dd className="text-[#EEF3F8] mt-0.5 truncate">0{selectedMission.crew}</dd>
                   </div>
                   <div className="min-w-0">
-                    <dt className="text-[8px] sm:text-[9.5px] text-[#6F8299] uppercase">DUR</dt>
+                    <dt className="text-[8px] sm:text-[9.5px] text-[#6F8299] uppercase">LENGTH</dt>
                     <dd className="text-[#EEF3F8] mt-0.5 truncate">{selectedMission.duration}</dd>
                   </div>
                 </dl>
@@ -220,10 +220,10 @@ export function MissionsPage() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-b border-[#BBD4EC]/14 pb-8">
           <div>
             <p className="font-mono text-[11px] tracking-[0.18em] text-[#5B9BD5] uppercase">
-              Flight Archive
+              All Flights
             </p>
             <h2 className="mt-2 font-display text-4xl sm:text-5xl text-[#EEF3F8] leading-[0.92]">
-              All Expeditions
+              Past, Active &amp; Upcoming Trips
             </h2>
           </div>
 
@@ -316,10 +316,10 @@ export function MissionsPage() {
       <section className="max-w-[1440px] mx-auto px-6 sm:px-10 py-14 sm:py-20 border-t border-[#BBD4EC]/12">
         <div className="max-w-xl mb-12">
           <p className="font-mono text-xs tracking-[0.16em] text-[#5B9BD5] mb-3 uppercase">
-            Expedition Sequence
+            Step-by-Step Timeline
           </p>
           <h2 className="font-display text-4xl sm:text-5xl text-[#EEF3F8] leading-[0.95]">
-            Launch Manifest Timeline
+            All Space Trips in Order
           </h2>
         </div>
 

@@ -23,18 +23,18 @@ import { SiteFooter } from '@/src/components/SiteFooter';
 const SYSTEM_PILLARS = [
   {
     index: '01',
-    title: 'Autonomous Rendezvous',
-    body: 'Lidar-guided soft capture aligns incoming Vesta crew capsules and cargo freighters without disturbing microgravity labs.',
+    title: 'Smart Auto-Docking',
+    body: 'Laser sensors gently guide arriving astronaut taxis and cargo ships into the front door without shaking experiments inside.',
   },
   {
     index: '02',
-    title: 'Centrifuge Gravity Ring',
-    body: 'A continuously rotating aft torus supports partial-gravity biological studies alongside the zero-G core corridor.',
+    title: 'Spinning Gravity Ring',
+    body: 'A rotating ring section at the back creates gentle artificial gravity for biology studies right next to the zero-gravity labs.',
   },
   {
     index: '03',
-    title: 'Closed-Loop Sustainability',
-    body: 'Dual silicon solar wings deliver 148 kW while aeroponic bays and thermal radiators recycle 96.4% of station water.',
+    title: 'Self-Sustaining Power & Water',
+    body: 'Giant solar wings generate 148 kW of clean electricity while plant bays and filters clean and reuse 96% of all water.',
   },
 ];
 
@@ -99,7 +99,7 @@ export function StationPage() {
             <p className="font-mono text-[9.5px] sm:text-[11px] text-[#BBD4EC]/80 mt-1 tabular-nums truncate">
               {activeModule
                 ? `${activeModule.code} · ${activeModule.category}`
-                : 'ASTERION · 109 m Truss'}
+                : 'Drag to spin · Click any part'}
             </p>
           </div>
         )}
@@ -269,21 +269,21 @@ export function StationPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end border-b border-[#BBD4EC]/14 pb-12">
             <div className="lg:col-span-7 space-y-4">
               <p className="font-mono text-xs tracking-[0.16em] text-[#5B9BD5] uppercase">
-                Integrated Truss Architecture
+                How the Station Fits Together
               </p>
               <h2 className="font-display text-4xl sm:text-6xl text-[#EEF3F8] leading-[0.9]">
-                Engineered for Continuous Orbit
+                Built to Live &amp; Work in Space
               </h2>
               <p className="text-sm sm:text-base text-[#EEF3F8]/72 leading-relaxed max-w-2xl">
-                ASTERION unites dual-wall ceramic habitats, a spinning partial-gravity ring, opposing silicon solar arrays, and an autonomous cargo rendezvous corridor across a 109-meter backbone.
+                ASTERION connects living cabins, science labs, a spinning gravity ring, giant solar wings, and a spaceship docking door along one 109-meter backbone.
               </p>
             </div>
             <dl className="lg:col-span-5 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-6 font-mono tabular-nums">
               {[
-                { v: '109 m', k: 'Truss Span' },
-                { v: '148 kW', k: 'Solar Bus' },
-                { v: '198 m³', k: 'Core Volume' },
-                { v: '08', k: 'Primary Nodes' },
+                { v: '109 m', k: 'Total Length' },
+                { v: '148 kW', k: 'Solar Power' },
+                { v: '198 m³', k: 'Living Space' },
+                { v: '08', k: 'Main Parts' },
               ].map((stat) => (
                 <div key={stat.k} className="border-l border-[#5B9BD5]/45 pl-4">
                   <dd className="font-display text-3xl text-[#EEF3F8] leading-none">{stat.v}</dd>
@@ -315,10 +315,10 @@ export function StationPage() {
         <div className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-4">
             <h3 className="font-display text-3xl sm:text-4xl text-[#EEF3F8] leading-none">
-              Module Directory
+              All 8 Station Parts
             </h3>
             <span className="font-mono text-[11px] text-[#6F8299]">
-              Select any card to focus in 3D
+              Click any card to zoom right to it in 3D
             </span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
